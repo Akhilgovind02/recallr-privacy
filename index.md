@@ -55,3 +55,7 @@ settings for the extension.
 If Recallr's data practices ever change, this document will be updated
 before that change ships, and the update will describe exactly what
 changed and why.
+
+## Contact
+
+Questions about this policy or your data: akhilgovind846@gmail.com
