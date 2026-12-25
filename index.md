@@ -1,60 +1,62 @@
-# Privacy Policy — Recallr
+# Privacy Policy: Recallr
 
-Last updated: 2026-10-21
+Last updated: 2026-12-25
 
 ## Short version
 
-Recallr does not collect, transmit, or sell any of your data. Everything it
-syncs from your chats stays on your own device, in your browser's local
-storage. There is no server, no analytics, and no third party involved.
+Recallr does not send your data to its developer or to any third party. The chats it syncs are stored in your browser, on your device. There is no Recallr server and no analytics.
 
 ## What Recallr does
 
-Recallr is a browser extension that adds full-text search across your
-claude.ai chat history, and lets you export any single chat to Markdown or
-PDF.
+Recallr is a browser extension for claude.ai. It searches your synced chats that were updated in the last 30 days, and exports one chat at a time to Markdown or PDF. If your account has more than one organization, it syncs one of them.
 
-## What data it touches, and where it goes
+A chat must be synced before you can search or export it.
 
-- **Your chats**: Recallr reads your conversations directly from claude.ai,
-  using your own logged-in browser session — the same way claude.ai itself
-  loads them for you. It then stores a local copy (titles, messages, and a
-  search index) in your browser's IndexedDB storage, on your device only.
-- **Network requests**: the only requests Recallr makes are to
-  `claude.ai`, to read your own conversation list and messages so it can
-  sync and search them. Recallr never sends your chats, search queries, or
-  any other data to Recallr's developer or to any third party. There is no
-  analytics or telemetry of any kind.
-- **Search**: search runs entirely inside your browser, against the local
-  copy described above. No query ever leaves your device.
-- **Export**: Markdown and PDF exports are generated locally and saved to
-  your own device. Nothing is uploaded anywhere.
-- **Debug log**: if a sync request fails, Recallr records the error code,
-  endpoint, and HTTP status in a small local log so you can troubleshoot it
-  yourself (via the "Copy debug log" button). This log never includes your
-  message text, and it never leaves your browser unless you choose to copy
-  and share it.
+## Requests it makes
 
-## Permissions, explained
+Recallr only makes requests to claude.ai, using the session you are already signed in to. It reads three things:
 
-- **`storage` / `unlimitedStorage`**: used to keep your synced chats and
-  search index in your browser's local database. Without it, Recallr
-  couldn't remember anything between visits.
-- **Access to `claude.ai`**: required so Recallr can read your conversations
-  while you're signed in, directly in your browser. Recallr cannot see or
-  act on any other website.
+- your organization list, to find the one to sync
+- your chat list
+- the messages in each chat it syncs
 
-## Removing your data
+It sends nothing to any other site.
 
-Uninstalling Recallr removes its local database, deleting every chat it
-had synced. You can also clear it at any time via Chrome's own site data
-settings for the extension.
+## What it stores in your browser
+
+- **Chats**: chat ID, title, link, last updated date and the date it was synced.
+- **Messages**: the text, whether you or Claude wrote it, and the date it was sent.
+- **Search index**: built from your chat titles and message text.
+- **Export count**: how many exports you made on the last day you exported, and that date.
+- **Sync status**: the last sync time, whether sync is paused, and the last sync error.
+- **Debug log**: the last 200 errors.
+
+Recallr does not store artifacts, attachments or tool output.
+
+If you delete a chat on Claude, the copy Recallr already saved stays in your browser.
+
+## Search and export
+
+Search runs in your browser. Your searches are not saved or sent anywhere.
+
+Exports are made in your browser. Markdown files are saved to your device. PDFs go through your browser's print dialog.
+
+## Debug log
+
+Each entry has a time, an error code, the claude.ai address that failed and its status number. Organization and chat IDs are replaced with [org] and [chat]. The log never includes chat titles or message text. It leaves your browser only if you click "Copy debug log" and share it yourself.
+
+## Permissions
+
+- **unlimitedStorage**: lets Recallr keep your synced chats and search index even when they are large.
+- **Access to claude.ai**: lets Recallr read your chats and show its panel there. It has no access to other sites.
+
+## Deleting your data
+
+Uninstall Recallr. Chrome then deletes everything it stored. Files you exported stay where you saved them.
 
 ## Changes to this policy
 
-If Recallr's data practices ever change, this document will be updated
-before that change ships, and the update will describe exactly what
-changed and why.
+If this changes, I will update this page before the new version ships and say what changed.
 
 ## Contact
 
