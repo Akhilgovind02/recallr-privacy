@@ -31,7 +31,7 @@ It sends nothing to any other site.
 - **Sync status**: the last sync time, whether sync is paused, and the last sync error.
 - **Debug log**: the last 200 errors.
 
-Recallr does not store artifacts, attachments or tool output.
+Recallr does not store attachments, tool output, or files and artifacts Claude made with tools. Some older artifacts are part of the message text, so those are stored with it.
 
 If you delete a chat on Claude, the copy Recallr already saved stays in your browser.
 
